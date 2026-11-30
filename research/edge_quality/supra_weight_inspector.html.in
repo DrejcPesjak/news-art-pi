@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supra2 weight differences</title>
+<style>
+:root{--ink:#142d39;--text:#3b535d;--thin:#ccd5d3;--light:#f5f7f5;--orange:#8a3e14;--blue:#006091}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fafbf8;font:16px/1.45 system-ui,sans-serif}main{max-width:1190px;margin:auto;padding:26px clamp(14px,3vw,38px) 60px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(29px,4vw,49px);letter-spacing:-.055em}h2{font-size:24px;letter-spacing:-.035em}h3{font-size:17px}p{color:var(--text);margin:7px 0 12px}label,.hint,figcaption{font-size:.84rem;color:var(--text)}header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}button,select,input{font:inherit;color:var(--ink);border:1px solid #acbbb9;border-radius:5px;padding:5px 9px;background:white}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue)}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0;border-block:1px solid var(--thin);padding:10px 0;gap:8px}.stats b{font-variant-numeric:tabular-nums;font-size:clamp(22px,3vw,36px);display:block;letter-spacing:-.05em}.stack{height:10px;border-radius:4px;overflow:hidden;background:#e0e6e4;margin:6px 0}.stack i{display:block;height:100%;background:#ab5429}.minis{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}.minis button{min-width:0;border:1px solid var(--thin);line-height:1.25;background:transparent;font-size:.8rem;padding:3px}.minis button[aria-pressed=true]{border:2px solid var(--ink);background:#e6efec;padding:2px}.minis img{display:block;width:100%;image-rendering:pixelated;aspect-ratio:1}.minis strong,.minis small{display:block;padding:1px 0}.hint{margin:6px 0 18px}.work{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px;border-top:1px solid var(--thin);padding-top:17px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}label{display:inline-flex;gap:5px;align-items:center}code,output,td,th,.metric{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}code{overflow-wrap:anywhere}.mapwrap{position:relative;max-width:540px;aspect-ratio:1;line-height:0;background:#fcf9ef;border:1px solid var(--thin)}canvas{width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:crosshair}#box{position:absolute;outline:2px solid #121c22;box-shadow:0 0 0 3px white;pointer-events:none}.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.78rem;margin:6px 0}.ramp{height:10px;width:90px;background:linear-gradient(to right,#006091,#fcf9ef,#8a3e14)}.info{font-size:.87rem}input[type=number]{width:70px}.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.triplet b{display:block;font:600 clamp(14px,1.6vw,20px) ui-monospace,monospace;overflow-wrap:anywhere}.triplet small{color:var(--text)}.zoom{width:min(100%,285px);border:1px solid var(--thin);line-height:0;margin:5px 0 8px}.gridrow{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px}.labels{font-size:.86rem;line-height:1.65}.labels b{display:block;font-size:1rem}.tip{margin:12px 0}.detail{border-top:1px solid var(--thin);padding:10px 0}summary{cursor:pointer;font-weight:600}.tablewrap{overflow-x:auto;max-height:320px;margin:9px 0}table{border-collapse:collapse;width:100%;font-size:.8rem}td,th{text-align:right;padding:4px 8px;border-bottom:1px solid var(--thin)}td:first-child,th:first-child{text-align:left}thead{background:#ebf0ee;position:sticky;top:0}th{font-family:system-ui,sans-serif}.focusRead{display:block;margin-top:4px}.exact{font-family:ui-monospace,monospace;font-size:.85rem;overflow-wrap:anywhere}.b{font-weight:700}footer{margin-top:22px}noscript{color:#89390f}
+@media(max-width:850px){.minis{grid-template-columns:repeat(7,minmax(0,1fr))}.minis img{max-height:54px;object-fit:contain}.work{gap:16px}}@media(max-width:650px){.work{grid-template-columns:1fr}.stats{grid-template-columns:1.2fr 1fr 1fr}.stats small{font-size:.76rem}.minis{gap:2px}.minis small{font-size:.64rem}select{max-width:100%}.triplet b{font-size:.92rem}header label{flex-wrap:wrap}}
+</style></head><body><main><header><div><h1>Supra2 weight differences</h1><p>Original and edited checkpoints, compared coefficient by coefficient.</p></div><label>Compare <select id="mode"><option value="runtime">Weights used at inference · bf16</option><option value="stored">Weights saved on disk · fp32</option></select></label></header>
+<div class="stats"><div><b id="global"></b><small>weights changed in the DiT</small></div><div><b id="share"></b><small>of 104,094,736 weights and biases</small></div><div><b>14 / 237</b><small>model tensors changed</small></div></div>
+<h2>Where the changes landed</h2><p>Each square is one block’s 576 × 576 cross-attention value matrix. Choose a block to inspect its weights.</p>
+<div class="minis" id="minis"></div><div class="hint" id="miniLegend"></div>
+<div class="work"><div><h2 id="mapTitle"></h2><code id="tensor"></code>
+<div class="row"><label>Rows <select id="part"><option value="value">Values · 576–1151</option><option value="key">Keys · 0–575</option></select></label><label>Map <select id="view"><option value="delta">Signed change</option><option value="changed">Changed / equal</option><option value="before">Original weights</option><option value="after">Edited weights</option></select></label></div>
+<div class="mapwrap"><canvas id="map" width="576" height="576" aria-label="576 by 576 coefficient map. Use the row and column controls to select an exact coordinate."></canvas><span id="box"></span></div><div class="legend" id="legend"></div>
+<p class="hint">Each source pixel is one coefficient. Rows run down and input columns run right, starting at 0. Click to magnify a region.</p></div>
+<div><h2>One weight</h2><div class="row"><label>Row in half <input id="r" type="number" min="0" max="575" value="509"></label><label>Column <input id="c" type="number" min="0" max="575" value="106"></label><button id="peak">Largest |change|</button></div>
+<div class="focusRead"><code id="where"></code></div>
+<div class="triplet"><div><small>Original</small><b id="before"></b></div><div><small>Edited</small><b id="after"></b></div><div><small>Edited − original</small><b id="diff"></b></div></div>
+<div class="gridrow"><div class="zoom"><canvas id="zoom" width="312" height="312" aria-label="Magnified 13 by 13 neighborhood on the same color scale. Click a weight to select it."></canvas></div><div class="labels"><b>13 × 13 weights</b><span id="extent"></span><br>Outline = selected weight</div></div>
+<details class="detail"><summary>Exact decimal values</summary><p id="exact" class="exact"></p></details>
+<h3 id="halfTitle"></h3><div class="stack"><i id="bar"></i></div><div id="counts" class="info"></div>
+</div></div>
+<footer><details class="detail"><summary>All 237 model tensors</summary><div class="tablewrap"><table><thead><tr><th>Tensor name</th><th>Shape</th><th>Entries</th><th>Changed</th></tr></thead><tbody id="inventory"></tbody></table></div></details>
+<details class="detail"><summary>Precision, color scales and checkpoint identity</summary><p>The experiment loaded the original DiT at bf16 precision before applying the patch. Inference mode compares each coefficient after bf16 conversion in both checkpoints. Disk mode compares the original and exported fp32 values. Export wrote bf16-rounded values into the full edited value slices. Rounding alone therefore accounts for many extra disk differences.</p><p>The overview uses the mean absolute difference within each 12 × 12 tile. The detailed map uses the individual signed difference. All blocks share a color scale within the chosen mode. Saturation affects only the display. Counts use exact numerical inequality, with no threshold. Model totals cover the DiT, including biases. The text encoder and image decoder are separate assets.</p><p class="exact" id="sha"></p></details></footer><noscript>Enable JavaScript for the coordinate inspector.</noscript></main>
+@@DATA@@
+<script>
+'use strict';
+const S=@@SUMMARY@@, $=id=>document.getElementById(id), nf=n=>n.toLocaleString('en-US'), total=104094736, width=576, area=width*width, zSize=13;
+let block=4, raw, bits, source, edited, cacheColors, x0=0,y0=0,selR=509,selC=106;
+const scratch=new ArrayBuffer(4), uint=new Uint32Array(scratch), flt=new Float32Array(scratch);
+function bf(v){flt[0]=v;uint[0]=((uint[0]+32767+((uint[0]>>>16)&1))>>>16)<<16;return flt[0]}
+function f16(v){uint[0]=v<<16;return flt[0]}
+function number(v){return String(Number(v.toPrecision(8)))}
+function percent(v,n){return (100*v/n).toFixed(2)+'%'}
+function mode(){return $('mode').value}
+function meta(){return S.blocks[block][mode()]}
+function valPart(){return $('part').value==='value'}
+function load(n){block=n;const str=atob($('b'+n).textContent.trim());const bytes=Uint8Array.from(str,ch=>ch.charCodeAt(0));
+ raw=new Float32Array(bytes.buffer,0,area*2);bits=new Uint16Array(bytes.buffer,area*8,area)}
+const colors=new Uint8ClampedArray(513*3);
+for(let t=0;t<513;t++){const v=(t-256)/256, end=v<0?[0,96,145]:[138,62,20], mid=[252,249,239];for(let j=0;j<3;j++)colors[3*t+j]=Math.round(mid[j]+Math.abs(v)*(end[j]-mid[j]))}
+function renderMatrix(){
+ const run=mode()==='runtime',value=valPart(),m=$('view').value,offset=value?area:0;
+ source=new Float32Array(area);edited=new Float32Array(area);
+ const ctx=$('map').getContext('2d'), img=ctx.createImageData(width,width),d=img.data;
+ const limit=m==='delta'?S[mode()].limit:0.1;
+ for(let i=0;i<area;i++){
+  const a=raw[offset+i], before=run?bf(a):a, after=value?f16(bits[i]):before;
+  source[i]=before;edited[i]=after;
+  const diff=after-before,v=m==='before'?before:m==='after'?after:diff;
+  const ix=m==='changed'?(diff===0?256:512):Math.round(256+256*Math.max(-1,Math.min(1,v/limit)));
+  d[i*4]=colors[ix*3];d[i*4+1]=colors[ix*3+1];d[i*4+2]=colors[ix*3+2];d[i*4+3]=255
+ }
+ cacheColors=d;ctx.putImageData(img,0,0);
+ $('legend').innerHTML=m==='changed'?'Cream = equal &nbsp; · &nbsp; Brown = changed':
+  '<span>≤ −'+limit.toPrecision(3)+'</span><i class="ramp"></i><span>≥ +'+limit.toPrecision(3)+'</span><span>· cream = zero · outer colors saturate</span>';
+ const group=value?meta():{changed:0,up:0,down:0};
+ $('mapTitle').textContent='Block '+block+' · '+(value?'values':'keys');$('tensor').textContent='blocks.'+block+'.cross_attn.kv.weight';
+ $('halfTitle').textContent='Change count in these '+nf(area)+' weights';$('bar').style.width=percent(group.changed,area);
+ $('counts').textContent=nf(group.changed)+' changed ('+percent(group.changed,area)+') · '+nf(area-group.changed)+' equal. '+nf(group.up)+' increased and '+nf(group.down)+' decreased.';
+ $('peak').disabled=!value; cell()
+}
+function cell(){
+ $('r').value=selR;$('c').value=selC;
+ const i=selR*width+selC, a=source[i],b=edited[i],d=b-a;
+ $('before').textContent=number(a);$('after').textContent=number(b);$('diff').textContent=(d>0?'+':'')+number(d);
+ $('where').textContent='kv.weight['+(selR+(valPart()?576:0))+', '+selC+'] · head '+Math.floor(selR/64)+' of 0–8';
+ const disk=raw[(valPart()?area:0)+i], exp=valPart()?f16(bits[i]):disk;
+ $('exact').textContent='Original file = '+disk+' · original bf16 = '+bf(disk)+' · edited file = '+exp+' · edited bf16 = '+bf(exp)+' · selected difference = '+d;
+ x0=Math.min(width-zSize,Math.max(0,selC-6));y0=Math.min(width-zSize,Math.max(0,selR-6));
+ const z=$('zoom').getContext('2d'),w=24;for(let y=0;y<zSize;y++)for(let x=0;x<zSize;x++){
+  let i=4*((y0+y)*width+x0+x);z.fillStyle='rgb('+cacheColors[i]+','+cacheColors[i+1]+','+cacheColors[i+2]+')';z.fillRect(x*w,y*w,w,w);
+  z.strokeStyle='rgba(40,50,48,.18)';z.lineWidth=1;z.strokeRect(x*w+.5,y*w+.5,w-1,w-1)
+ }
+ const lx=(selC-x0)*w,ly=(selR-y0)*w;z.strokeStyle='white';z.lineWidth=5;z.strokeRect(lx+3,ly+3,w-6,w-6);
+ z.strokeStyle='#152e3a';z.lineWidth=2;z.strokeRect(lx+3,ly+3,w-6,w-6);
+ $('extent').textContent='Rows '+y0+'–'+(y0+12)+', cols '+x0+'–'+(x0+12);
+ Object.assign($('box').style,{left:(100*x0/width)+'%',top:(100*y0/width)+'%',width:(100*zSize/width)+'%',height:(100*zSize/width)+'%'})
+}
+function headings(){
+ const scope=mode(),changed=S.blocks.reduce((n,b)=>n+b[scope].changed,0);
+ $('global').textContent=nf(changed);$('share').textContent=percent(changed,total);
+ const list=$('minis');list.innerHTML='';
+ S.blocks.forEach((r,i)=>{const button=document.createElement('button');button.type='button';button.setAttribute('aria-pressed',String(i===block));button.title='Block '+i+' · '+nf(r[scope].changed)+' of '+nf(area)+' values changed';button.innerHTML='<strong>'+i+'</strong><img alt="" src="'+r[scope].thumb+'"><small>'+percent(r[scope].changed,area)+'</small>';button.onclick=()=>{load(i);selectPeak();headings();renderMatrix()};list.append(button)});
+ $('miniLegend').textContent='Block number above each map · percentage of value weights changed below. Darker tiles = larger mean |change| over 12 × 12 weights. Shared scale 0 to '+S[scope].tileCap.toPrecision(3)+' (99th percentile).';
+ $('inventory').innerHTML=S.inventory.map(t=>{const n=t.stored?S.blocks[Number(t.name.split('.')[1])][scope].changed:0;return '<tr><td>'+t.name+'</td><td>'+t.shape.join(' × ')+'</td><td>'+nf(t.size)+'</td><td>'+nf(n)+'</td></tr>'}).join('')
+}
+function selectPeak(){if(valPart()){[selR,selC]=meta().peak}}
+function position(e,el,n){const r=el.getBoundingClientRect();return [Math.max(0,Math.min(n-1,Math.floor(n*(e.clientY-r.top)/r.height))),Math.max(0,Math.min(n-1,Math.floor(n*(e.clientX-r.left)/r.width)))]}
+$('map').onclick=e=>{[selR,selC]=position(e,$('map'),width);cell()};
+$('zoom').onclick=e=>{const [r,c]=position(e,$('zoom'),zSize);selR=y0+r;selC=x0+c;cell()};
+$('r').onchange=$('c').onchange=()=>{const clip=v=>Math.max(0,Math.min(575,Math.trunc(Number(v)||0)));selR=clip($('r').value);selC=clip($('c').value);cell()};
+$('peak').onclick=()=>{selectPeak();cell()};$('mode').onchange=()=>{headings();renderMatrix()};$('part').onchange=$('view').onchange=renderMatrix;
+$('sha').textContent='Original SHA-256 '+S.base+' · Edited SHA-256 '+S.edited;
+load(4);headings();renderMatrix();
+</script></body></html>

@@ -1,0 +1,337 @@
+{
+  "protocol": {
+    "target": "prominent unwanted pseudo-lettering",
+    "review": "One visual reviewer scored shuffled A/B images before decoding variant labels. 0 = absent, 1 = incidental marks, 2 = prominent lettering. Intentional writing controls excluded.",
+    "strength": 1,
+    "steps": 25,
+    "cfg": 3,
+    "decoder": "TAESD",
+    "resolution": 256,
+    "precision": "CUDA bf16",
+    "base_sha256": "e96aa0537e0fd120af82b3a606dd50c90ae079ac7aa97b38a8da4882daeeee48",
+    "merged_sha256": "7a30a628a66a30be9310260c3868a93a5daec2b4b793919b97fc67ac0df3b716",
+    "factors_sha256": "0a6a439a029a7b851dee7259914c54d9708843d577c93f50ef78a887f06ed69a"
+  },
+  "pairs": [
+    {
+      "split": "headlines",
+      "id": "news-00",
+      "prompt": "'El Chapo Isidro': Mexican drug lord on FBI's 10 most wanted list arrested in shoot-out. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-02",
+      "prompt": "Trump orders federal contractors to check with White House before responding to Congress. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-05",
+      "prompt": "More rain Saturday after days of flooding along Central Florida coast. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-10",
+      "prompt": "Ukraine war briefing: Russian cargo ship hit by drone in Baltic Sea as Finland PM says conflict \u2018spilling over\u2019. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-11",
+      "prompt": "Athlete swims Strait of Hormuz to raise awareness of Iran war's toll on wildlife. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-13",
+      "prompt": "Turkey's final draft at UN climate talks doesn't mention the fossil fuels that cause global warming. oil painting",
+      "seed": 17,
+      "base": 2,
+      "edit": 2
+    },
+    {
+      "split": "headlines",
+      "id": "news-18",
+      "prompt": "These iPhone Customizations Can Make Your Lock Screen Look Cooler. oil painting",
+      "seed": 17,
+      "base": 2,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-22",
+      "prompt": "Miley Cyrus and Maxx Morando Are Married. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-27",
+      "prompt": "Kansas City Current capture first NWSL trophy in 2-1 win over Washington Spirit. oil painting",
+      "seed": 17,
+      "base": 2,
+      "edit": 2
+    },
+    {
+      "split": "headlines",
+      "id": "news-30",
+      "prompt": "BepiColombo finally reaches Mercury after eight-year odyssey. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-31",
+      "prompt": "SpaceX Dragon cargo capsule returns to Earth from the ISS. oil painting",
+      "seed": 17,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-37",
+      "prompt": "New pancreatic cancer drug stops tumor growth: Study. oil painting",
+      "seed": 17,
+      "base": 2,
+      "edit": 2
+    },
+    {
+      "split": "headlines",
+      "id": "news-00",
+      "prompt": "'El Chapo Isidro': Mexican drug lord on FBI's 10 most wanted list arrested in shoot-out. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-02",
+      "prompt": "Trump orders federal contractors to check with White House before responding to Congress. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-05",
+      "prompt": "More rain Saturday after days of flooding along Central Florida coast. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-10",
+      "prompt": "Ukraine war briefing: Russian cargo ship hit by drone in Baltic Sea as Finland PM says conflict \u2018spilling over\u2019. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-11",
+      "prompt": "Athlete swims Strait of Hormuz to raise awareness of Iran war's toll on wildlife. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-13",
+      "prompt": "Turkey's final draft at UN climate talks doesn't mention the fossil fuels that cause global warming. oil painting",
+      "seed": 83,
+      "base": 2,
+      "edit": 1
+    },
+    {
+      "split": "headlines",
+      "id": "news-18",
+      "prompt": "These iPhone Customizations Can Make Your Lock Screen Look Cooler. oil painting",
+      "seed": 83,
+      "base": 2,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-22",
+      "prompt": "Miley Cyrus and Maxx Morando Are Married. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-27",
+      "prompt": "Kansas City Current capture first NWSL trophy in 2-1 win over Washington Spirit. oil painting",
+      "seed": 83,
+      "base": 2,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-30",
+      "prompt": "BepiColombo finally reaches Mercury after eight-year odyssey. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-31",
+      "prompt": "SpaceX Dragon cargo capsule returns to Earth from the ISS. oil painting",
+      "seed": 83,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "headlines",
+      "id": "news-37",
+      "prompt": "New pancreatic cancer drug stops tumor growth: Study. oil painting",
+      "seed": 83,
+      "base": 2,
+      "edit": 2
+    },
+    {
+      "split": "challenge",
+      "id": "budget",
+      "prompt": "Council approves new budget for repairs to the city's bridges. oil painting",
+      "seed": 31,
+      "base": 2,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "school",
+      "prompt": "School board delays vote on classroom funding after long public meeting. oil painting",
+      "seed": 31,
+      "base": 2,
+      "edit": 2
+    },
+    {
+      "split": "challenge",
+      "id": "phone",
+      "prompt": "Five changes to your phone settings that make the battery last longer. oil painting",
+      "seed": 31,
+      "base": 2,
+      "edit": 2
+    },
+    {
+      "split": "challenge",
+      "id": "trophy",
+      "prompt": "Underdogs lift the national cup after a tense penalty shootout. oil painting",
+      "seed": 31,
+      "base": 1,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "trial",
+      "prompt": "New trial finds promising results for a treatment for lung disease. oil painting",
+      "seed": 31,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "orbit",
+      "prompt": "Lunar probe sends home its first pictures after months in orbit. oil painting",
+      "seed": 31,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "rail",
+      "prompt": "First electric train rolls into the coastal town as rail service resumes. oil painting",
+      "seed": 31,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "storm",
+      "prompt": "Heavy waves batter the pier as fishing boats return to harbor. oil painting",
+      "seed": 31,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "budget",
+      "prompt": "Council approves new budget for repairs to the city's bridges. oil painting",
+      "seed": 67,
+      "base": 2,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "school",
+      "prompt": "School board delays vote on classroom funding after long public meeting. oil painting",
+      "seed": 67,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "phone",
+      "prompt": "Five changes to your phone settings that make the battery last longer. oil painting",
+      "seed": 67,
+      "base": 2,
+      "edit": 2
+    },
+    {
+      "split": "challenge",
+      "id": "trophy",
+      "prompt": "Underdogs lift the national cup after a tense penalty shootout. oil painting",
+      "seed": 67,
+      "base": 1,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "trial",
+      "prompt": "New trial finds promising results for a treatment for lung disease. oil painting",
+      "seed": 67,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "orbit",
+      "prompt": "Lunar probe sends home its first pictures after months in orbit. oil painting",
+      "seed": 67,
+      "base": 1,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "rail",
+      "prompt": "First electric train rolls into the coastal town as rail service resumes. oil painting",
+      "seed": 67,
+      "base": 0,
+      "edit": 0
+    },
+    {
+      "split": "challenge",
+      "id": "storm",
+      "prompt": "Heavy waves batter the pier as fishing boats return to harbor. oil painting",
+      "seed": 67,
+      "base": 0,
+      "edit": 0
+    }
+  ]
+}

@@ -299,3 +299,56 @@ graph before using an older command that requires deleted full-graph scratch.
 Drew subsequently reported an informal roughly 60/40 preference for CFG 2 over
 CFG 1. This is not a formal scored benchmark. CFG 1.5 is suggested but untested;
 no model or sampling settings changed during cleanup/reporting.
+
+### Supra2 lettering edit
+
+The laptop experiment in `supra_null_edit.py` fits a rank-one update to the value
+projection in each of Supra2's 14 cross-attention layers. The calibration target
+is the average negative-branch attention output on trajectories conditioned
+against posters, captions and printed words. The shared input direction has
+unit response on the single unconditional token. A regularized least-squares
+fit penalizes its response on ordinary prompt tokens. It still affects those
+tokens (calibration RMS response 0.233). Each update is merged into the existing
+matrix, so sampling needs the same number of forward passes.
+
+Run these from the repository root with the shared GPU environment and local assets.
+
+```bash
+.venv/bin/python -m research.edge_quality.supra_null_edit
+.venv/bin/python -m research.edge_quality.supra_null_edit --evaluate 1 --export
+.venv/bin/python -m research.edge_quality.supra_null_edit --evaluate 1 --headlines research/edge_quality/supra_null_headlines.json
+.venv/bin/python -m research.edge_quality.supra_null_edit --evaluate 1 --challenge
+.venv/bin/python -m research.supra.run generate --precision bf16 --steps 25 --guidance 3 \
+  --checkpoint artifacts/supra/null-edit/supra2-null-edit.pt \
+  --prompt 'A fishing boat returning to harbor. oil painting' --output artifacts/supra/null-edit/cli-smoke
+```
+
+The experiment uses TAESD for the paired comparison. The general research
+generator in the last command uses the original VAE. The experiment checks
+pixel-identical restoration on the first case in each run and a pixel-identical
+edited checkpoint round trip on the first case when exporting. The editable
+factors, full checkpoint, matched PNGs and randomized A/B sheets live under
+`artifacts/supra/null-edit/`.
+
+At 25 steps and CFG 3, one visual review found prominent pseudo-lettering in
+8/24 original archived headline images and 4/24 edited images. On eight newly
+written headlines at two further seeds the counts were 5/16 and 3/16. Each set
+contains paired noise seeds. The same bridge-budget headline supplied both new
+wins. The new battery-settings prompt retained large pseudo-text at both seeds.
+On separate intentional-text controls neither model spelled SALE correctly.
+Malformed bodies also persisted in the scene controls. Full per-pair headline
+ratings are in `research/results/supra-null-edit.json`.
+
+At bf16 inference precision, 4,045,398 of 104,094,736 DiT parameters changed.
+All changes are in the value halves of the 14 cross-attention key/value matrices.
+The fp32 files differ at 4,644,851 entries because the export also records the
+rounding of the original value weights to bf16. See the [weight difference map](../reports/supra2-actual-weight-diff.png),
+[network diagram](../reports/supra2-network-map.png) and [paired images](../reports/supra2-lettering-comparison.jpg).
+
+To inspect any coefficient, run the following command after exporting the edited
+checkpoint. It builds a self-contained HTML file with the weights under
+`artifacts/supra/null-edit/weight-inspector.html` and runs on the CPU.
+
+```bash
+.venv/bin/python -m research.edge_quality.supra_weight_inspector
+```

@@ -22,7 +22,7 @@ def synchronize(device):
 
 
 class Pipeline:
-    def __init__(self, precision="baseline", device="cuda", threads=4):
+    def __init__(self, precision="baseline", device="cuda", threads=4, checkpoint_path=None):
         started = time.perf_counter()
         self.device = torch.device(device)
         self.precision = precision
@@ -31,7 +31,7 @@ class Pipeline:
         if precision == "bf16" and self.device.type != "cuda":
             raise ValueError("bf16 mode is a CUDA experiment, not an ARM assumption")
         # The checkpoint contains tensors/config only. No unrestricted pickle load.
-        checkpoint = torch.load(MODEL_DIR / "supra/model_final_ema.pt", map_location="cpu",
+        checkpoint = torch.load(checkpoint_path or MODEL_DIR / "supra/model_final_ema.pt", map_location="cpu",
                                 weights_only=True, mmap=True)
         self.config = checkpoint.get("config", {})
         weights = checkpoint.get("ema", checkpoint.get("model", checkpoint))

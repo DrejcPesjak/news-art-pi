@@ -28,12 +28,17 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--guidance", type=float, default=3.0)
     parser.add_argument("--output", type=Path, default=ROOT/"artifacts/supra")
+    parser.add_argument("--checkpoint", type=Path, help="Local Supra2 checkpoint for generate")
     args = parser.parse_args()
+    if args.checkpoint and args.command != "generate":
+        parser.error("--checkpoint applies to generate")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     args.output.mkdir(parents=True, exist_ok=True)
     if args.command == "generate":
-        pipeline = Pipeline(args.precision)
+        pipeline = Pipeline(args.precision, checkpoint_path=args.checkpoint)
         _, metrics = pipeline.generate(args.prompt, args.steps, args.seed, args.guidance, args.output/"sample.png")
+        if args.checkpoint:
+            metrics["checkpoint"] = str(args.checkpoint)
         metrics["load_seconds"] = pipeline.load_seconds
         metrics["components"] = pipeline.components
         save_json(args.output/"sample.json", metrics)

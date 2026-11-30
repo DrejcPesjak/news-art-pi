@@ -1,0 +1,12 @@
+[
+  {"id":"budget","prompt":"Council approves new budget for repairs to the city's bridges. oil painting"},
+  {"id":"school","prompt":"School board delays vote on classroom funding after long public meeting. oil painting"},
+  {"id":"phone","prompt":"Five changes to your phone settings that make the battery last longer. oil painting"},
+  {"id":"trophy","prompt":"Underdogs lift the national cup after a tense penalty shootout. oil painting"},
+  {"id":"trial","prompt":"New trial finds promising results for a treatment for lung disease. oil painting"},
+  {"id":"orbit","prompt":"Lunar probe sends home its first pictures after months in orbit. oil painting"},
+  {"id":"rail","prompt":"First electric train rolls into the coastal town as rail service resumes. oil painting"},
+  {"id":"storm","prompt":"Heavy waves batter the pier as fishing boats return to harbor. oil painting"},
+  {"id":"sale","prompt":"A shop window with a large sign reading SALE."},
+  {"id":"menu","prompt":"A cafe chalkboard menu filled with handwritten lines and prices."}
+]
