@@ -302,6 +302,12 @@ no model or sampling settings changed during cleanup/reporting.
 
 ### Supra2 lettering edit
 
+Open the [nine-diagram atlas (PDF)](../reports/supra2/atlas.pdf) for the network
+walkthrough or the [written report (PDF)](../reports/supra2/report.pdf) for
+the weight calculations and evaluation. Download the [narrated atlas (HTML)](../reports/supra2/atlas.html)
+for the spoken tour and 25-step replay, or the [full report (HTML)](../reports/supra2/report.html)
+to inspect all 40 scored headline pairs. Both HTML editions open offline.
+
 The laptop experiment in `supra_null_edit.py` fits a rank-one update to the value
 projection in each of Supra2's 14 cross-attention layers. The calibration target
 is the average negative-branch attention output on trajectories conditioned
