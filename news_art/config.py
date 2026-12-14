@@ -1,5 +1,9 @@
 from pathlib import Path
 import math
+import re
+
+from .news import GOOD_NEWS_NETWORK
+
 try:
     import tomllib
 except ModuleNotFoundError:  # Ubuntu 22.04 / Python 3.10 development laptops
@@ -20,11 +24,19 @@ def load(path=ROOT / "config.toml"):
         raise ValueError("image_size must be between 64 and 1024")
     if not 1 <= news["max_age_hours"] <= 168:
         raise ValueError("max_age_hours must be between 1 and 168")
-    if len(news["country"]) != 2 or ":" in news["language"]:
-        raise ValueError("Use a two-letter country and a language such as en-US")
-    for key in ("query", "language", "country"):
-        if not isinstance(news[key], str):
-            raise ValueError(f"news.{key} must be text")
+    provider = news.get("provider", "google-news")
+    if provider == "google-news":
+        for key in ("query", "language", "country"):
+            if not isinstance(news.get(key), str):
+                raise ValueError(f"news.{key} must be text")
+        if len(news["country"]) != 2 or ":" in news["language"]:
+            raise ValueError("Use a two-letter country and a language such as en-US")
+    elif provider == GOOD_NEWS_NETWORK:
+        category = news.get("category", "")
+        if not isinstance(category, str) or not re.fullmatch(r"(?:[a-z0-9]+(?:-[a-z0-9]+)*)?", category):
+            raise ValueError("news.category must be a Good News Network category slug or empty")
+    else:
+        raise ValueError("news.provider must be google-news or good-news-network")
     if not isinstance(generation["style"], str) or not isinstance(display["title"], str):
         raise ValueError("style and title must be text")
     if generation["backend"] in ("supra", "inko"):

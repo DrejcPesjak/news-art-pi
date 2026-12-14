@@ -22,7 +22,34 @@ If editing on GitHub's website, editing `deploy` directly also works, but then
 merge that change back into `main` before your next normal deployment. Working
 on `main` and merging it into `deploy` avoids those branches drifting apart.
 
-## Topics are free text
+## Good News Network
+
+Good Earth is the default feed. A seven-day window gives quieter categories
+more stories to rotate through.
+
+```toml
+[news]
+provider = "good-news-network"
+category = "earth"
+max_age_hours = 168
+```
+
+Set `category = "animals"` for wildlife and pets, `"science"` for research, or
+`""` for the full feed. Choose the slug in the URL of a Good News Network news
+category. [Good News Network feed directory](https://www.goodnewsnetwork.org/more/rss-feeds/)
+
+## Google News searches
+
+To use Google News, replace the `[news]` section with these settings.
+
+```toml
+[news]
+provider = "google-news"
+query = ""
+language = "en-US"
+country = "US"
+max_age_hours = 48
+```
 
 `news.query` is a Google News search, not a fixed category enum. There is no
 complete list of allowed values: use topics, places, people, teams, events or
@@ -118,7 +145,7 @@ event itself occurred. Allowed range: **1–168 hours**.
 | --- | --- |
 | `12` | Very recent stories; fewer matches for narrow topics |
 | `24` | Last day |
-| `48` | Default: last two days |
+| `48` | Typical Google News window |
 | `72` | More options for quieter topics |
 | `168` | Last week |
 
@@ -154,7 +181,7 @@ style = "oil painting"
 # style = "A detailed clay miniature photographed with shallow depth of field."
 ```
 
-With `backend = "supra"`, this affects the next generated picture. The v3
+With Inko or Supra, this affects the next generated picture. The v3
 converter uses POS noun phrases, NER and WordNet to retain one or two main
 subjects/settings and remove identifying names. Publisher descriptions/opening
 paragraphs are fetched when possible; failures use the headline alone. The style

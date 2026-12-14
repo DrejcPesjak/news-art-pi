@@ -8,7 +8,14 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 
+GOOD_NEWS_NETWORK = "good-news-network"
+
+
 def feed_url(config):
+    if config.get("provider") == GOOD_NEWS_NETWORK:
+        category = config.get("category", "")
+        path = f"category/news/{category}/" if category else ""
+        return f"https://www.goodnewsnetwork.org/{path}feed/"
     params = {"hl": config["language"], "gl": config["country"],
               "ceid": f'{config["country"]}:{config["language"].split("-")[0]}'}
     query = config["query"].strip()
@@ -21,14 +28,14 @@ def clean(text):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", "", text or "")).split())
 
 
-def parse(data, max_age_hours=48, now=None):
+def parse(data, max_age_hours=48, now=None, *, default_source="Google News", nature=False):
     now = now or datetime.now(timezone.utc)
     oldest = now - timedelta(hours=max_age_hours)
     stories, seen = [], set()
     for item in ET.fromstring(data).findall("./channel/item"):
         title = clean(item.findtext("title"))
         link = (item.findtext("link") or "").strip()
-        source = clean(item.findtext("source")) or "Google News"
+        source = clean(item.findtext("source")) or default_source
         try:
             published = parsedate_to_datetime(item.findtext("pubDate") or "")
             if published.tzinfo is None:
@@ -43,8 +50,15 @@ def parse(data, max_age_hours=48, now=None):
         if identifier in seen:
             continue
         seen.add(identifier)
-        stories.append({"id": identifier, "headline": title[:1000], "url": link,
-                        "source": source[:200], "published": published.isoformat()})
+        story = {"id": identifier, "headline": title[:1000], "url": link,
+                 "source": source[:200], "published": published.isoformat()}
+        if nature:
+            description = (item.findtext("description") or "").partition("<p>The post ")[0]
+            story["nature_caption"] = {
+                "description": clean(description)[:700],
+                "tags": [clean(tag.text)[:80] for tag in item.findall("category")[:30]],
+            }
+        stories.append(story)
     return stories
 
 
@@ -54,7 +68,10 @@ def fetch(config):
         data = response.read(2_000_001)
     if len(data) > 2_000_000:
         raise ValueError("RSS response exceeded 2 MB")
-    stories = parse(data, config["max_age_hours"])
+    good_news = config.get("provider") == GOOD_NEWS_NETWORK
+    stories = parse(data, config["max_age_hours"],
+                    default_source="Good News Network" if good_news else "Google News",
+                    nature=good_news and config.get("category") in {"earth", "animals"})
     if not stories:
         raise ValueError("No recent stories matched the feed; keeping the previous poster")
     return stories

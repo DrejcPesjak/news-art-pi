@@ -1,6 +1,6 @@
 # News Art Pi
 
-A self-contained Raspberry Pi news display. One Google News RSS feed, local
+A self-contained Raspberry Pi news display. One RSS feed, local
 AI illustrations, and a fullscreen HDMI poster. No API keys, paid services,
 browser, or laptop needed at runtime.
 
@@ -30,40 +30,38 @@ Edit `config.toml`:
 
 ```toml
 [news]
-query = ""                # General news; or "sports", "Spain", "sports Spain"
-language = "en-US"
-country = "US"            # Feed edition, not a strict country-of-story filter
-max_age_hours = 48
+provider = "good-news-network"
+category = "earth"
+max_age_hours = 168
 
 [generation]
-backend = "supra"
-image_size = 256
+backend = "inko"
+image_size = 384
 style = "oil painting"
-steps = 25
-guidance = 3.0
+steps = 8
+guidance = 1.0
 seed = 0
 threads = 4
 memory_mib = 480
-timeout_seconds = 900
+timeout_seconds = 7200
 
 [display]
 refresh_seconds = 600
 title = "THE WORLD, REIMAGINED"
 ```
 
-Google News is the only RSS provider; it aggregates multiple publishers. A query
-selects one search feed instead of the general feed. Query filters are best effort,
-and Google does not guarantee this RSS endpoint as a stable API. Source names and
-story links are retained. For the selected article, the Pi makes a best-effort
-publisher request for its description and opening paragraph; blocked or unavailable
-pages fall back to the headline. Google redirect resolution is undocumented and
-can break. Full articles are not archived.
-The empty query covers general US-edition and international news. Leave language
-as English when searching Spain if you want English headlines.
+The default feed is Good News Network’s Good Earth category. The worker uses one
+feed at a time. Categories such as `animals` and `science` are available, and an
+empty category selects all Good News Network stories. The Google News settings
+in [FILTERS.md](FILTERS.md) still select a general or search feed.
+
+The worker makes a best-effort publisher request for the selected story’s
+description and opening paragraph. Good Earth and Animals captions also use
+the RSS description and topic tags to favor nature subjects and settings
+mentioned in the headline. Full articles are never archived.
 
 The v3 prompt builder uses local NLTK POS/NER and WordNet to prune source text
-to one or two concrete subjects/settings, stripping identifying names. It starts
-with `a` and appends `style`: `a Russian cargo ship hit by a drone. oil painting`.
+to one or two concrete subjects/settings, stripping identifying names. It appends `style`: `a Russian cargo ship hit by a drone. oil painting`.
 Nationality adjectives may survive. This is a short illustration caption, not a
 faithful article summary; roles, actions and context can be lost. If no concrete
 subject is found it uses `a scene`. No extra generative model or paid API is used.

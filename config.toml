@@ -1,12 +1,11 @@
 # Edit this file and push to deploy. The Pi applies it automatically.
 # See FILTERS.md for search examples, art styles, and deployment instructions.
 [news]
-# One provider: Google News RSS. Empty query = general English US-edition news.
-# Examples: "sports", "Spain", "sports Spain", "science OR technology".
-query = ""
-language = "en-US"
-country = "US"
-max_age_hours = 48
+# Empty category selects the full Good News Network feed.
+provider = "good-news-network"
+category = "earth"
+# Keep a week of stories for quieter categories.
+max_age_hours = 168
 
 [generation]
 backend = "inko"

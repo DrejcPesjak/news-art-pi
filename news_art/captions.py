@@ -49,7 +49,14 @@ def main():
     if args.fetch_context:
         from .article import context_for
         context = context_for(story)
-    report = Pruner(data_dir()).convert(story["headline"], context["context"], generic=True)
+    pruner = Pruner(data_dir())
+    headline = story["headline"]
+    if nature := story.get("nature_caption"):
+        scene = pruner.nature_scene(headline, nature["description"] or context["context"], nature["tags"])
+        if scene:
+            print(json.dumps({"scene": scene, "converter": "brief-v3-nature", "article": context}))
+            return
+    report = pruner.convert(headline, context["context"], generic=True)
     print(json.dumps({**report, "converter": "brief-v3", "article": context}))
 
 

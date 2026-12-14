@@ -7,7 +7,7 @@ from unittest.mock import patch
 from PIL import Image
 from news_art.config import load
 from news_art.generator import generate, prompt_for
-from news_art.news import feed_url, parse
+from news_art.news import feed_url, fetch, parse
 from news_art.worker import cycle, read_state
 
 NOW = datetime(2026, 11, 21, 12, tzinfo=timezone.utc)
@@ -24,11 +24,31 @@ def demo_config():
 
 class PipelineTests(unittest.TestCase):
     def test_feed_filter_is_one_encoded_google_feed(self):
-        news = load()["news"]
+        news = load(Path("config.supra.toml"))["news"]
         self.assertNotIn("/search?", feed_url(news))
         news["query"] = "sports Spain"
         self.assertIn("/search?", feed_url(news))
         self.assertIn("q=sports+Spain", feed_url(news))
+
+    def test_good_earth_feed_keeps_headline_and_caption_context(self):
+        item = """<item><title>Fish Return to England’s Rivers</title>
+        <link>https://www.goodnewsnetwork.org/fish-return/</link>
+        <pubDate>Sat, 21 Nov 2026 11:00:00 GMT</pubDate>
+        <category>Fish</category><category>Rivers</category>
+        <description><![CDATA[<p>Freshwater fish are making a comeback.</p>
+        <p>The post Fish Return appeared first.</p>]]></description></item>"""
+        news = load()["news"]
+        self.assertEqual(feed_url(news), "https://www.goodnewsnetwork.org/category/news/earth/feed/")
+        with patch("news_art.news.urlopen") as open_feed, patch("news_art.news.datetime") as clock:
+            clock.now.return_value = NOW
+            open_feed.return_value.__enter__.return_value.read.return_value = (
+                f"<rss><channel>{item}</channel></rss>".encode()
+            )
+            story, = fetch(news)
+        self.assertEqual(story["source"], "Good News Network")
+        self.assertEqual(story["headline"], "Fish Return to England’s Rivers")
+        self.assertEqual(story["nature_caption"]["description"], "Freshwater fish are making a comeback.")
+        self.assertEqual(prompt_for(story, "oil painting"), "fish, rivers. oil painting")
 
     def test_parser_skips_stale_bad_dates_and_duplicate_stories(self):
         item = '''<item><title>A &amp; B - Example</title><source>Example</source>

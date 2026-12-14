@@ -11,6 +11,11 @@ CONCRETE = {"noun.person", "noun.animal", "noun.artifact", "noun.body", "noun.fo
 SKIP = set("list number day week year month time history title study report journey odyssey front part side area growth change case record debut draft talk rule enhancement customization threat attention inquiry communication mission orbit ministerial knot warming order".split())
 TYPES = set("sea ocean strait river lake coast beach mountain planet moon earth spacecraft capsule ship boat station screen phone airport hospital stadium".split())
 PLACES = set("sea ocean strait river lake coast beach mountain planet moon earth airport hospital stadium".split())
+NATURE_SETTINGS = PLACES | {
+    "crevice", "desert", "forest", "highway", "island", "landscape", "meadow",
+    "mud", "overpass", "park", "reef", "wetland", "woodland",
+}
+NATURE_SUBJECTS = {"wildlife", "whale"}
 COLORS = set("red blue green white black gray grey brown orange yellow silver golden wooden metallic".split())
 
 
@@ -87,6 +92,45 @@ class Pruner:
                            "person":any(s.lexname()=="noun.person" for s in self.wn.synsets(lemma,pos="n")[:2]) or lemma in {"couple","people"},
                            "start":start,"end":offset,"plural":tag=="NNS"})
         return chunks,labels
+
+    def nature_scene(self, headline, description, tags):
+        # Title casing hides common nouns in publisher headlines. Use a folded
+        # copy only for the nature vocabulary, and favor terms grounded in the title.
+        headline = headline.replace("’", "'")
+        words = re.findall(r"[a-z]+", headline.lower())
+        title_nouns = {self.wn.morphy(word, self.wn.NOUN) or word for word in words}
+        folded, _ = self.chunks(headline.lower(), True)
+        summary, _ = self.chunks(description[:700].replace("’", "'"), True)
+        tag_nouns = []
+        for tag in tags:
+            word = tag.lower()
+            head = self.wn.morphy(word, self.wn.NOUN) or word
+            if head in title_nouns:
+                tag_nouns.append({"head": head, "phrase": word})
+
+        subjects, settings = {}, {}
+        for candidate in folded + tag_nouns + summary:
+            head = candidate["head"]
+            phrase = candidate["phrase"].lower()
+            if head in NATURE_SETTINGS:
+                settings.setdefault(head, phrase)
+            elif head in NATURE_SUBJECTS or any(
+                sense.lexname() in {"noun.animal", "noun.plant"}
+                for sense in self.wn.synsets(head, pos="n")[:1]
+            ):
+                subjects.setdefault(head, phrase)
+
+        grounded = [(head, phrase) for head, phrase in (subjects | settings).items()
+                    if head in title_nouns]
+        if not grounded:
+            return ""
+        primary, phrase = grounded[0]
+        companions = settings if primary in subjects else subjects
+        secondary = next((value for head, value in companions.items()
+                          if head in title_nouns and head != primary), "")
+        if secondary and primary in secondary.split():
+            return secondary
+        return f"{phrase}, {secondary}" if secondary else phrase
 
     def convert(self,headline,context="",generic=True):
         headline=re.sub(r"^(?:exclusive|breaking news|live updates)\s*[:|]\s*","",headline,flags=re.I)
