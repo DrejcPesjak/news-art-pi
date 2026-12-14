@@ -13,6 +13,14 @@ class BriefSceneTests(unittest.TestCase):
         except (ImportError, LookupError) as error:
             raise unittest.SkipTest(f"Optional NLP resources unavailable: {error}")
 
+    def test_nature_caption_uses_visual_topics_from_headline(self):
+        scene = self.pruner.nature_scene(
+            "Fish Return to England’s Rivers",
+            "Freshwater fish are making a comeback.",
+            ["Fish", "Rivers", "England"],
+        )
+        self.assertEqual(scene, "fish, rivers")
+
     def test_strips_person_and_geographic_names_but_keeps_role(self):
         result = self.pruner.convert(
             "British swimmer Lewis Pugh swims in the Strait of Hormuz")

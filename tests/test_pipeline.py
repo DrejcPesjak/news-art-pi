@@ -48,7 +48,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(story["source"], "Good News Network")
         self.assertEqual(story["headline"], "Fish Return to England’s Rivers")
         self.assertEqual(story["nature_caption"]["description"], "Freshwater fish are making a comeback.")
-        self.assertEqual(prompt_for(story, "oil painting"), "fish, rivers. oil painting")
+        self.assertEqual(story["nature_caption"]["tags"], ["Fish", "Rivers"])
 
     def test_parser_skips_stale_bad_dates_and_duplicate_stories(self):
         item = '''<item><title>A &amp; B - Example</title><source>Example</source>
