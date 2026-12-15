@@ -3,8 +3,8 @@
 [news]
 # Empty category selects the full Good News Network feed.
 provider = "good-news-network"
-category = "earth"
-# Keep a week of stories for quieter categories.
+category = ""
+# Keep a week of stories in rotation.
 max_age_hours = 168
 
 [generation]

@@ -37,11 +37,13 @@ def cycle(config, directory, stories=None):
     if not stories:
         raise ValueError("No stories available")
     history = previous.get("history", [])
-    candidates = [story for story in stories if story["id"] not in history]
-    if not candidates:
-        candidates = [story for story in stories if story["id"] != previous.get("story", {}).get("id")] or stories
-        history = []
-    story = random.choice(candidates)
+    last_seen = {identifier: index for index, identifier in enumerate(history)}
+    unseen = [story for story in stories if story["id"] not in last_seen]
+    if unseen:
+        story = random.choice(unseen)
+    else:
+        story = min(stories, key=lambda item: last_seen[item["id"]])
+    history = [identifier for identifier in history if identifier != story["id"]]
     sequence = previous.get("sequence", 0)
     started = time.monotonic()
     write_json(directory / "job.json", {"status": "generating", "story": story,

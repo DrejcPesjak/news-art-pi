@@ -30,25 +30,28 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("/search?", feed_url(news))
         self.assertIn("q=sports+Spain", feed_url(news))
 
-    def test_good_earth_feed_keeps_headline_and_caption_context(self):
+    def test_full_good_news_feed_keeps_headline_and_nature_context(self):
         item = """<item><title>Fish Return to England’s Rivers</title>
         <link>https://www.goodnewsnetwork.org/fish-return/</link>
         <pubDate>Sat, 21 Nov 2026 11:00:00 GMT</pubDate>
-        <category>Fish</category><category>Rivers</category>
+        <category>Good Earth</category><category>Fish</category><category>Rivers</category>
         <description><![CDATA[<p>Freshwater fish are making a comeback.</p>
         <p>The post Fish Return appeared first.</p>]]></description></item>"""
         news = load()["news"]
-        self.assertEqual(feed_url(news), "https://www.goodnewsnetwork.org/category/news/earth/feed/")
+        self.assertEqual(feed_url(news), "https://www.goodnewsnetwork.org/feed/")
+        other = item.replace("Fish Return to England’s Rivers", "Community garden opens")
+        other = other.replace("fish-return/", "town-garden/").replace("<category>Good Earth</category>", "")
         with patch("news_art.news.urlopen") as open_feed, patch("news_art.news.datetime") as clock:
             clock.now.return_value = NOW
             open_feed.return_value.__enter__.return_value.read.return_value = (
-                f"<rss><channel>{item}</channel></rss>".encode()
+                f"<rss><channel>{item}{other}</channel></rss>".encode()
             )
-            story, = fetch(news)
+            story, community = fetch(news)
         self.assertEqual(story["source"], "Good News Network")
         self.assertEqual(story["headline"], "Fish Return to England’s Rivers")
         self.assertEqual(story["nature_caption"]["description"], "Freshwater fish are making a comeback.")
-        self.assertEqual(story["nature_caption"]["tags"], ["Fish", "Rivers"])
+        self.assertEqual(story["nature_caption"]["tags"], ["Good Earth", "Fish", "Rivers"])
+        self.assertNotIn("nature_caption", community)
 
     def test_parser_skips_stale_bad_dates_and_duplicate_stories(self):
         item = '''<item><title>A &amp; B - Example</title><source>Example</source>
@@ -85,6 +88,19 @@ class PipelineTests(unittest.TestCase):
                     cycle(config, directory)
             self.assertEqual((directory / "state.json").read_bytes(), before)
             self.assertEqual(read_state(directory)["sequence"], 2)
+
+    def test_rotation_repeats_least_recently_shown_and_prioritizes_new_arrivals(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory, config = Path(temp), demo_config()
+            stories = [dict(STORY, id=f"story{i}") for i in range(3)]
+            shown = [cycle(config, directory, stories)["story"]["id"] for _ in range(6)]
+            self.assertEqual(len(set(shown[:3])), 3)
+            self.assertEqual(shown[3:], shown[:3])
+
+            arrival = dict(STORY, id="new")
+            state = cycle(config, directory, stories + [arrival])
+            self.assertEqual(state["story"]["id"], arrival["id"])
+            self.assertEqual(state["history"], shown[:3] + [arrival["id"]])
 
     def test_invalid_config_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

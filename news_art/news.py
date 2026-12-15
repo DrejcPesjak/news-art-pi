@@ -28,9 +28,10 @@ def clean(text):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", "", text or "")).split())
 
 
-def parse(data, max_age_hours=48, now=None, *, default_source="Google News", nature=False):
+def parse(data, max_age_hours=48, now=None, *, good_news=False, nature=False):
     now = now or datetime.now(timezone.utc)
     oldest = now - timedelta(hours=max_age_hours)
+    default_source = "Good News Network" if good_news else "Google News"
     stories, seen = [], set()
     for item in ET.fromstring(data).findall("./channel/item"):
         title = clean(item.findtext("title"))
@@ -52,11 +53,12 @@ def parse(data, max_age_hours=48, now=None, *, default_source="Google News", nat
         seen.add(identifier)
         story = {"id": identifier, "headline": title[:1000], "url": link,
                  "source": source[:200], "published": published.isoformat()}
-        if nature:
+        tags = [clean(tag.text)[:80] for tag in item.findall("category")[:30]] if good_news else []
+        if nature or {"Good Earth", "Animals"}.intersection(tags):
             description = (item.findtext("description") or "").partition("<p>The post ")[0]
             story["nature_caption"] = {
                 "description": clean(description)[:700],
-                "tags": [clean(tag.text)[:80] for tag in item.findall("category")[:30]],
+                "tags": tags,
             }
         stories.append(story)
     return stories
@@ -69,8 +71,7 @@ def fetch(config):
     if len(data) > 2_000_000:
         raise ValueError("RSS response exceeded 2 MB")
     good_news = config.get("provider") == GOOD_NEWS_NETWORK
-    stories = parse(data, config["max_age_hours"],
-                    default_source="Good News Network" if good_news else "Google News",
+    stories = parse(data, config["max_age_hours"], good_news=good_news,
                     nature=good_news and config.get("category") in {"earth", "animals"})
     if not stories:
         raise ValueError("No recent stories matched the feed; keeping the previous poster")

@@ -24,18 +24,18 @@ on `main` and merging it into `deploy` avoids those branches drifting apart.
 
 ## Good News Network
 
-Good Earth is the default feed. A seven-day window gives quieter categories
-more stories to rotate through.
+The full Good News Network feed is the default. The worker rotates through
+stories published within the past seven days.
 
 ```toml
 [news]
 provider = "good-news-network"
-category = "earth"
+category = ""
 max_age_hours = 168
 ```
 
-Set `category = "animals"` for wildlife and pets, `"science"` for research, or
-`""` for the full feed. Choose the slug in the URL of a Good News Network news
+Set `category = "earth"` for Good Earth, `"animals"` for wildlife and pets,
+or `"science"` for research. Choose the slug in the URL of a Good News Network news
 category. [Good News Network feed directory](https://www.goodnewsnetwork.org/more/rss-feeds/)
 
 ## Google News searches
@@ -160,8 +160,8 @@ event itself occurred. Allowed range: **1–168 hours**.
 | `3600` | One hour |
 
 Allowed range: **30–86400 seconds**. Failed news fetches retry after one minute
-while retaining the last poster. Recent unseen stories are preferred; stories can
-repeat once the current feed's available stories are exhausted. The three demo
+while retaining the last poster. Unseen stories are preferred. Once the feed's available stories have all been
+shown, the story shown longest ago comes back. The three demo
 images rotate independently of headline selection.
 
 ## Art instructions are also free text

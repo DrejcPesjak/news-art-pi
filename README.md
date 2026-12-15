@@ -31,7 +31,7 @@ Edit `config.toml`:
 ```toml
 [news]
 provider = "good-news-network"
-category = "earth"
+category = ""
 max_age_hours = 168
 
 [generation]
@@ -50,9 +50,9 @@ refresh_seconds = 600
 title = "THE WORLD, REIMAGINED"
 ```
 
-The default feed is Good News Network’s Good Earth category. The worker uses one
-feed at a time. Categories such as `animals` and `science` are available, and an
-empty category selects all Good News Network stories. The Google News settings
+The default is the full Good News Network feed with a seven-day story window.
+The worker uses one feed at a time. Set the category to `earth`, `animals`, or
+`science` for a narrower selection. The Google News settings
 in [FILTERS.md](FILTERS.md) still select a general or search feed.
 
 The worker makes a best-effort publisher request for the selected story’s
@@ -69,8 +69,9 @@ Caption preparation runs in a separate process that exits before NCNN starts.
 The original headline remains on the display and in saved metadata.
 The saved state retains its exact prompt, seed, and `story.caption` diagnostics,
 including publisher context or fetch failure. Seeds advance with each poster.
-Story selection favors unseen recent headlines; stories can repeat once the feed
-is exhausted. Network or generation failures keep the previous image and retry
+The worker picks unseen headlines first. Once all eligible headlines have been
+shown, it picks the one shown longest ago. Rotation persists across restarts.
+Network or generation failures keep the previous image and retry
 in a minute. Jobs never overlap. The ten-minute interval is measured from job
 start, so a 9½-minute generation does not become a 19½-minute refresh.
 
